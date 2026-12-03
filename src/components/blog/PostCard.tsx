@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Clock } from "lucide-react";
 import type { PostSummary } from "@/lib/blog/derive";
 import { formatDate } from "@/lib/blog/derive";
-import { blogImage } from "@/lib/blog/images";
+import BlogGradientArtwork from "@/components/blog/BlogGradientArtwork";
 
 type Props = {
   post: PostSummary;
@@ -30,13 +30,10 @@ const PostCard = ({ post, variant = "default" }: Props) => {
     return (
       <Link to={`/blog/${post.slug}`} className="group grid gap-8 md:grid-cols-2 md:items-center">
         <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-muted">
-          <img
-            src={blogImage(post.image, "hero")}
-            alt={post.title}
-            width={1200}
-            height={750}
-            fetchPriority="high"
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+          <BlogGradientArtwork
+            seed={post.slug}
+            label={`Gradient artwork for ${post.title}`}
+            className="transition-transform duration-500 group-hover:scale-[1.02]"
           />
         </div>
         <div>
@@ -58,13 +55,10 @@ const PostCard = ({ post, variant = "default" }: Props) => {
   return (
     <Link to={`/blog/${post.slug}`} className="group block">
       <div className="aspect-[16/10] overflow-hidden rounded-xl bg-muted mb-5">
-        <img
-          src={blogImage(post.image, "card")}
-          alt={post.title}
-          loading="lazy"
-          width={800}
-          height={500}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+        <BlogGradientArtwork
+          seed={post.slug}
+          label={`Gradient artwork for ${post.title}`}
+          className="transition-transform duration-500 group-hover:scale-[1.02]"
         />
       </div>
       <p className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground mb-2">

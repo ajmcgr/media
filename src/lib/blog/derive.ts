@@ -64,6 +64,13 @@ export function enrichPost(post: BlogPost): EnrichedPost {
   if (doc) {
     const root = doc.getElementById("__root");
     if (root) {
+      // Legacy posts can contain generated or third-party illustrations. The
+      // blog uses gradient artwork only, so keep editorial copy image-free.
+      root.querySelectorAll("img").forEach((image) => {
+        const wrapper = image.closest("figure") ?? image.closest("p");
+        (wrapper ?? image).remove();
+      });
+
       // 1. Stable anchors on every h2/h3 for the table of contents.
       const nodes = Array.from(root.querySelectorAll("h2, h3"));
       nodes.forEach((node, i) => {

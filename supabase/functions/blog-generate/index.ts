@@ -1,6 +1,6 @@
 // supabase/functions/blog-generate/index.ts
-// Queues a fresh blog post from pg_cron, inserts the post first, then attaches
-// an optional cover image. This keeps cron from timing out before a post exists.
+// Queues a fresh blog post from pg_cron. The frontend renders deterministic
+// pure-gradient artwork from the post slug, so no image generation is needed.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { Image } from "https://deno.land/x/imagescript@1.2.17/mod.ts";
@@ -392,26 +392,6 @@ async function getLatestPostCreatedAt(supabase: BlogSupabaseClient) {
   return createdAt || null;
 }
 
-async function attachCoverImage(supabase: BlogSupabaseClient, postId: string, post: {
-  slug: string;
-  title: string;
-  description: string;
-  content: string;
-  topic: string;
-  published?: string | null;
-}) {
-  try {
-    const image = await generateAndStoreBlogImages(supabase as never, post as never);
-    const { error: updateError } = await supabase
-      .from("blog_posts")
-      .update({ image })
-      .eq("id", postId);
-    if (updateError) console.error("blog-generate image update failed", updateError.message);
-  } catch (err) {
-    console.error("blog-generate image failed", err);
-  }
-}
-
 async function generateAndInsert(topic: string, options: { skipIfRecent?: boolean } = {}) {
   console.log("blog-generate started", { topic });
 
@@ -449,14 +429,6 @@ async function generateAndInsert(topic: string, options: { skipIfRecent?: boolea
   if (error) throw error;
 
   console.log("blog-generate inserted", { id: inserted.id, slug });
-  await attachCoverImage(supabase, inserted.id, {
-    slug,
-    title: post.title,
-    description: post.description,
-    content: post.content,
-    topic,
-    published: (inserted as { published?: string }).published ?? null,
-  });
   return inserted;
 }
 

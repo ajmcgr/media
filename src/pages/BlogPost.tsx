@@ -1,7 +1,8 @@
 import { useMemo } from "react";
 import Layout from "@/components/Layout";
 import { Helmet } from "react-helmet-async";
-import { blogImage, blogOgImage } from "@/lib/blog/images";
+import { blogOgImage } from "@/lib/blog/images";
+import BlogGradientArtwork from "@/components/blog/BlogGradientArtwork";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Clock, CalendarDays, Gauge } from "lucide-react";
 import { useBlogPost, useBlogPosts } from "@/hooks/useBlog";
@@ -58,7 +59,7 @@ const BlogPost = () => {
       "@type": "Article",
       headline: enriched.title,
       description: enriched.description,
-      image: [blogOgImage(enriched.image)],
+      image: [blogOgImage(enriched.slug)],
       datePublished: enriched.published,
       dateModified: enriched.updated,
       articleSection: cat.name,
@@ -105,10 +106,10 @@ const BlogPost = () => {
         <meta property="og:type" content="article" />
         <meta property="og:title" content={enriched.title} />
         <meta property="og:description" content={enriched.description} />
-        <meta property="og:image" content={blogOgImage(enriched.image)} />
+        <meta property="og:image" content={blogOgImage(enriched.slug)} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta name="twitter:image" content={blogOgImage(enriched.image)} />
+        <meta name="twitter:image" content={blogOgImage(enriched.slug)} />
         <meta property="og:url" content={url} />
         <meta property="article:published_time" content={enriched.published} />
         <meta property="article:section" content={cat.name} />
@@ -174,14 +175,12 @@ const BlogPost = () => {
 
             {(
               <div className="mb-10 overflow-hidden rounded-2xl bg-muted">
-                <img
-                  src={blogImage(enriched.image, "hero")}
-                  alt={`Illustration for “${enriched.title}”`}
-                  width={1600}
-                  height={900}
-                  fetchPriority="high"
-                  className="h-auto w-full object-cover"
-                />
+                <div className="aspect-[16/9]">
+                  <BlogGradientArtwork
+                    seed={enriched.slug}
+                    label={`Gradient artwork for ${enriched.title}`}
+                  />
+                </div>
               </div>
             )}
 

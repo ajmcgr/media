@@ -810,7 +810,7 @@ const Index = () => {
         <div className="max-w-6xl mx-auto grid md:grid-cols-6 gap-8 text-sm">
           <FooterCol title="Company" links={[
             ["About", "/about"],
-            ["Media MCP", "/mcp"],
+            ["MCP", "/mcp"],
             ["Blog", "/blog"],
             ["Media Kit", "/media-kit"],
             ["Community", "https://chat.whatsapp.com/KKjLvfjPY2ND11cexE0Tae?mode=gi_t"],

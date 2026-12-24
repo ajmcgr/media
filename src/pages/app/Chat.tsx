@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { InboxSheet } from "@/components/dashboard/InboxSheet";
+import McpSidebarLink from "@/components/McpSidebarLink";
 import { ListsSheet } from "@/components/dashboard/ListsSheet";
 import { AddToListMenu } from "@/components/dashboard/AddToListMenu";
 import { BulkAddToListBar } from "@/components/dashboard/BulkAddToListBar";
@@ -1261,6 +1262,7 @@ const Chat = () => {
                 );
               }}
             /></div>
+            <McpSidebarLink collapsed={sidebarCollapsed} />
           </nav>
 
 

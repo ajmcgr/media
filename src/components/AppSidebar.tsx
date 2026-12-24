@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { InboxSheet } from "@/components/dashboard/InboxSheet";
 import { ListsSheet } from "@/components/dashboard/ListsSheet";
+import McpSidebarLink from "@/components/McpSidebarLink";
 import { isGrowthPlanIdentifier } from "@/lib/plans";
 import { useSubscription } from "@/hooks/useSubscription";
 import { cn } from "@/lib/utils";
@@ -104,6 +105,7 @@ export default function AppSidebar({ active }: AppSidebarProps) {
         <InboxSheet triggerNode={<SidebarNavButton icon={InboxIcon} label="Inbox" collapsed={collapsed} />} />
         <ListsSheet triggerNode={<SidebarNavButton icon={ListChecks} label="Lists" collapsed={collapsed} />} />
         <SidebarNavItem icon={Download} label="Export" collapsed={collapsed} disabled />
+        <McpSidebarLink collapsed={collapsed} />
       </nav>
 
       <div className={cn(collapsed ? "p-2" : "p-3")}>

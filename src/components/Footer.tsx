@@ -65,7 +65,7 @@ const Footer = () => {
         <FooterCol title="Company" links={[
           ["About", "/about"],
           ["AI Info", "/ai-info"],
-          ["Media MCP", "/mcp"],
+          ["MCP", "/mcp"],
           ["Blog", "/blog"],
           ["Media Kit", "/media-kit"],
           ["Community", "https://chat.whatsapp.com/KKjLvfjPY2ND11cexE0Tae?mode=gi_t"],

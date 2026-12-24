@@ -40,6 +40,7 @@ const Relevance = lazy(() => import("./pages/app/Relevance"));
 const ContactProfile = lazy(() => import("./pages/app/ContactProfile"));
 const Pricing = lazy(() => import("./pages/Pricing"));
 const Account = lazy(() => import("./pages/Account"));
+const McpSetup = lazy(() => import("./pages/McpSetup"));
 const Team = lazy(() => import("./pages/Team"));
 const TeamInviteAccept = lazy(() => import("./pages/TeamInviteAccept"));
 const BillingSuccess = lazy(() => import("./pages/BillingSuccess"));
@@ -179,6 +180,7 @@ const App = () => (
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/terms" element={<Terms />} />
               <Route path="/ai-info" element={<AIInfo />} />
+              <Route path="/mcp" element={<McpSetup />} />
 
               {/* Resources content */}
               <Route path="/resources" element={<Resources />} />

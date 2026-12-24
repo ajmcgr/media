@@ -89,3 +89,12 @@ verify_jwt = false
 
 [functions.blog-image-generate]
 verify_jwt = false
+
+[functions.mcp-access]
+verify_jwt = false
+
+[functions.mcp]
+verify_jwt = false
+
+[functions.mcp-search]
+verify_jwt = false

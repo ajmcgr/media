@@ -3,7 +3,7 @@
 // on any failure we return the input unchanged so ranking degrades to the
 // existing keyword pipeline rather than erroring.
 
-import type { Intent, Row } from "./index.ts";
+import type { Intent, Row } from "./search.ts";
 
 const GATEWAY_URL = "https://ai.gateway.lovable.dev/v1/chat/completions";
 const MODEL = "google/gemini-3-flash-preview";

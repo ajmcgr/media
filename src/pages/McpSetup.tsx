@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 
-const endpoint = import.meta.env.VITE_MEDIA_MCP_URL || "https://uavbphkhomblzkjfuaot.supabase.co/functions/v1/mcp";
+const endpoint = import.meta.env.VITE_MEDIA_MCP_URL || "https://mcp.trymedia.ai/functions/v1/mcp";
 
 type Connection = { id: string; name: string; expires_at: string; revoked_at: string | null };
 type Access = { connections?: Connection[]; connection?: Connection; token?: string; revoked?: boolean };

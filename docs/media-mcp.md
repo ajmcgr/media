@@ -2,6 +2,8 @@
 
 Setup: `https://trymedia.ai/mcp`. Users sign in to Media and create a
 connection explicitly. Use a Streamable HTTP client with custom Bearer headers.
+The branded endpoint is `https://mcp.trymedia.ai/functions/v1/mcp`.
+Existing clients can keep using `https://uavbphkhomblzkjfuaot.supabase.co/functions/v1/mcp`.
 The connection is not an OAuth login or a Supabase session. The token is
 displayed once, is stored only as a hash, expires after 30 days and can be
 revoked from the setup page.
@@ -24,11 +26,11 @@ limit per account across connections.
    imports, using the checked-in gateway configuration. This leaves the live
    browser `chat` deployment untouched. MCP search accepts opaque connection
    credentials, not Supabase JWTs.
-3. Set up and verify the Media custom domain before setting
-   `VITE_MEDIA_MCP_URL=https://mcp.trymedia.ai/functions/v1/mcp` for the frontend.
-   If unset, the setup page shows the existing Media Supabase project URL.
-   Do not change Media's primary Supabase Auth URL or OAuth callbacks for
-   the bearer-only MCP beta.
+3. Verify the Media custom domain and its TLS certificate before publishing
+   the frontend's branded endpoint. Register the branded Google OAuth callback
+   alongside the original before activating the Supabase custom domain.
+   Keep the main Supabase client URL unchanged. For other environments,
+   `VITE_MEDIA_MCP_URL` overrides the endpoint shown on the setup page.
 4. Publish the frontend. Smoke-test both a regular browser search and a
    separate MCP connection: create, initialize, list tools, search, verify
    usage, revoke, then verify another search fails. Confirm exhausted-credit

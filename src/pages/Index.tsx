@@ -12,6 +12,7 @@ import Header from "@/components/Header";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 import { getPlanPrice, startCheckout } from "@/lib/billing";
+import { MCP_PLAN_FEATURE } from "@/lib/plans";
 import { toast } from "sonner";
 import { trackEvent } from "@/lib/analytics";
 
@@ -675,7 +676,7 @@ const Index = () => {
                     {pendingPlan === tier.id ? "Redirecting…" : tier.cta}
                   </Button>
                   <ul className="space-y-3 text-sm">
-                    {tier.features.map((f) => (
+                    {[MCP_PLAN_FEATURE, ...tier.features].map((f) => (
                       <li key={f} className="flex items-start gap-2">
                         <Check className="h-4 w-4 mt-0.5 flex-shrink-0 text-primary" />
                         <span>{f}</span>

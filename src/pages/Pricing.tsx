@@ -5,8 +5,9 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { getPlanPrice, startCheckout, startTopup, TOPUP_PACKS, type TopupPack } from "@/lib/billing";
+import { MCP_PLAN_FEATURE } from "@/lib/plans";
 import { toast } from "sonner";
 import { trackEvent } from "@/lib/analytics";
 
@@ -286,14 +287,7 @@ const Pricing = () => {
                         : "Start 30-day trial"}
                 </Button>
                 <ul className="space-y-3 text-sm">
-                  <li className="flex items-start gap-2">
-                    <Check aria-hidden="true" className="h-4 w-4 mt-0.5 flex-shrink-0 text-primary" />
-                    <span>
-                      <Link to="/mcp" className="font-medium text-primary underline underline-offset-2">MCP</Link>
-                      {" access using your plan's search credits"}
-                    </span>
-                  </li>
-                  {tier.features.map((f) => (
+                  {[MCP_PLAN_FEATURE, ...tier.features].map((f) => (
                     <li key={f} className="flex items-start gap-2">
                       <Check className="h-4 w-4 mt-0.5 flex-shrink-0 text-primary" />
                       <span>{f}</span>

@@ -6,25 +6,6 @@
 All colors MUST be HSL.
 */
 
-/* Reckless (display) — official woff/ttf assets */
-@font-face {
-  font-family: 'Reckless';
-  src: url('/fonts/Reckless-Medium.woff') format('woff'),
-       url('/fonts/Reckless-Medium.ttf') format('truetype');
-  font-weight: 400 500;
-  font-style: normal;
-  font-display: block;
-}
-
-@font-face {
-  font-family: 'Reckless';
-  src: url('/fonts/Reckless-SemiBold.otf') format('opentype');
-  font-weight: 600 700;
-  font-style: normal;
-  font-display: block;
-}
-
-
 @layer base {
   :root {
     /* Core brand colors matching Media AI */
@@ -71,9 +52,9 @@ All colors MUST be HSL.
     --shadow-button: 0 1px 3px 0 hsl(217 91% 60% / 0.1), 0 1px 2px 0 hsl(217 91% 60% / 0.06);
     --shadow-hover: 0 10px 15px -3px hsl(217 91% 60% / 0.1), 0 4px 6px -2px hsl(217 91% 60% / 0.05);
     
-    /* Typography — Reckless display + Inter body */
-    --font-heading: 'Reckless', Georgia, 'Times New Roman', serif;
+    /* Typography */
     --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-heading: var(--font-body);
 
     --sidebar-background: 0 0% 98%;
 
@@ -142,17 +123,14 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground font-body;
+    @apply bg-background text-foreground font-body font-normal;
     font-feature-settings: 'rlig' 1, 'calt' 1;
   }
 
-  h1, h2, h6 {
-    @apply font-heading;
-  }
-
-  h3, h4, h5 {
-    @apply font-body;
-    font-family: var(--font-body) !important;
+  /* Keep the heading weight consistent over legacy single-class utilities. */
+  :root :is(h1, h2, h3, h4, h5, h6),
+  :root [role="heading"] {
+    @apply font-heading font-semibold;
   }
 }
 

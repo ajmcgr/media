@@ -774,7 +774,7 @@ const Index = () => {
                     className="w-full flex items-center gap-4 py-6 text-left"
                   >
                     {open ? <Minus className="h-5 w-5 text-primary flex-shrink-0" /> : <Plus className="h-5 w-5 text-primary flex-shrink-0" />}
-                    <span className="text-lg md:text-xl font-medium" style={{ fontFamily: "var(--font-heading)" }}>{f.q}</span>
+                    <span className="text-lg md:text-xl font-semibold">{f.q}</span>
                   </button>
                   {open && <div className="pl-9 pb-6 text-sm text-muted-foreground leading-relaxed">{f.a}</div>}
                 </div>
@@ -909,7 +909,7 @@ const Testimonial = ({
           <Star key={i} className="h-6 w-6 fill-yellow-400 text-yellow-400" />
         ))}
       </div>
-      <p className="text-2xl md:text-4xl font-medium leading-snug mb-10" style={{ fontFamily: "var(--font-heading)" }}>
+      <p className="text-2xl md:text-4xl font-normal leading-snug mb-10">
         “{quote}<span className="text-primary">{highlight}</span>{tail}”
       </p>
       <div className="flex items-center gap-4">
